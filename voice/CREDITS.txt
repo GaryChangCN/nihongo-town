@@ -1,0 +1,8 @@
+日语小镇 · 语音素材
+启蒙和 A1（课程、居民、游戏、便利店及跟读）　VOICEVOX:四国めたん
+仅使用语音合成结果，没有随游戏分发音源模型或软件。
+使用这些声音须保留署名并遵守软件和音源条款，授权他人使用时同样须传递相应条件。
+https://voicevox.hiroshiba.jp/term/
+https://zunko.jp/con_ongen_kiyaku.html
+https://github.com/VOICEVOX/voicevox_vvm/tree/0.17.1
+
