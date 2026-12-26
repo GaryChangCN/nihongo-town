@@ -1,0 +1,296 @@
+#campus .locals,
+.locals span,
+.friend,
+.sayRow,
+.talkTools,
+.lineChoice,
+#writeTalk,
+.repeatJP {
+  display: flex;
+  align-items: center;
+}
+#campus .locals {
+  margin: 13px 0 6px;
+  width: 100%;
+  border-radius: 13px;
+  padding: 9px 12px;
+  gap: 13px;
+  background: #d8f1df;
+  box-shadow: 0 3px #b2d4ac;
+  border: 2px solid #287366;
+  text-align: left;
+}
+.locals small,
+.neighbor small,
+.lineChoice small,
+.speech small {
+  display: block;
+}
+.locals span {
+  width: 44%;
+  padding-left: 3%;
+}
+.locals canvas {
+  width: 28%;
+  margin-left: -4%;
+  filter: drop-shadow(1px 2px #7598805c);
+}
+.locals svg {
+  margin-left: auto;
+  width: 1.25em;
+  color: #14645d;
+}
+.neighbor {
+  border: 2px solid #976647;
+  border-radius: 15px;
+  background: #fffdf1;
+  padding: 10px 14px;
+  margin-top: 13px;
+  box-shadow: 0 3px #e6b471;
+}
+.friend {
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.friend canvas {
+  width: 20%;
+  max-width: 80px;
+}
+.friend b {
+  font-size: 1.22em;
+}
+.friend span {
+  font-size: 0.8em;
+  color: #177365;
+}
+#campus .neighbor button.go {
+  min-height: 39px;
+  margin-block: 9px;
+  padding-block: 6px;
+}
+.neighbor .note,
+.chatStory,
+.repair,
+.talkGoal {
+  background: #ffebbe;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.89em;
+  line-height: 1.5;
+}
+.neighbor .note {
+  margin: 7px 0;
+}
+#campus .neighbor details {
+  margin: 0.3em 0;
+  font-size: 0.9em;
+}
+.neighbor summary {
+  cursor: pointer;
+}
+#campus .atNeighbor {
+  padding: 3.4%;
+}
+.streetChat {
+  position: relative;
+  width: 100%;
+  height: clamp(90px, 17svh, 175px);
+  isolation: isolate;
+  border: 2px solid #694333;
+  border-radius: 14px;
+  margin: 8px 0 0;
+  overflow: hidden;
+}
+#where {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#neighbor {
+  position: absolute;
+  height: 87%;
+  bottom: -1px;
+  left: 50%;
+  translate: -50% 0;
+  filter: drop-shadow(0 2px 1px #84483258);
+}
+#kept {
+  position: absolute;
+  height: 44%;
+  right: 12%;
+  bottom: 10%;
+  filter: drop-shadow(1px 3px 0 #875a4591);
+}
+.chatStory {
+  text-align: center;
+  margin-top: 6px;
+}
+.speech {
+  position: relative;
+  border: 2px solid #8a5836;
+  margin: 10px 0 8px;
+  background: #fffdf4;
+  padding: 9px 12px;
+  border-radius: 14px;
+}
+.speech b {
+  font-size: clamp(18px, 5.3cqw, 26px);
+  line-height: 1.5;
+}
+#campus .speech p {
+  color: #176759;
+  margin-top: 1px;
+}
+.talkTools {
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.talkTools button,
+.readLine,
+.lineChoice,
+#writeTalk input {
+  border-radius: 10px;
+  border: 2px solid #764b33;
+  background: #ffebbc;
+  box-shadow: 0 2px #cb905d;
+  min-height: 38px;
+}
+.talkTools button {
+  gap: 3px;
+  flex: 1;
+  padding: 5px 2px;
+  font-size: 0.91em;
+}
+#campus #listenTo {
+  background: #1a8176;
+  color: white;
+}
+.talkTools svg,
+.readLine svg,
+.repeatJP svg {
+  width: 1.15em;
+}
+.talkGoal {
+  background: #cff0da;
+  color: #195c51;
+  font-size: 0.97em;
+}
+.repair {
+  background: #ffe2ca;
+  color: #913b25;
+  margin-top: 6px;
+}
+.talkHead {
+  margin-top: 2px;
+}
+.sayRow {
+  gap: 6px;
+  margin-bottom: 9px;
+  align-items: stretch;
+}
+#campus .lineChoice {
+  justify-content: flex-start;
+  gap: 10px;
+  flex: 1;
+  text-align: left;
+  background: #fffcf1;
+  padding: 8px 10px;
+  min-height: 48px;
+}
+.lineChoice b {
+  font-size: 1.07em;
+}
+.lineChoice canvas {
+  width: 39px;
+  flex: none;
+}
+.lineChoice small {
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.readLine {
+  width: 13%;
+  min-width: 44px;
+  color: #19675b;
+}
+#campus .repeatJP {
+  margin: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.92em;
+  min-height: 46px;
+  color: #176c67;
+}
+.repeatJP small {
+  display: block;
+  flex-basis: 100%;
+}
+#writeTalk {
+  gap: 7px;
+  margin-bottom: 10px;
+}
+#writeTalk input {
+  width: 74%;
+  background: #fffef7;
+  padding: 8px;
+  font-size: 1.14em;
+}
+#campus #writeTalk .go {
+  margin: 0;
+  flex: 1;
+  min-height: 43px;
+  padding: 4px;
+}
+@media (max-height: 700px) {
+  #campus .atNeighbor {
+    padding: 7px 9px;
+  }
+  .streetChat {
+    height: 72px;
+    margin-top: 5px;
+  }
+  .speech {
+    margin: 5px 0;
+    padding: 5px 8px;
+  }
+  .talkTools {
+    margin: 4px 0 0;
+  }
+  .talkTools button {
+    min-height: 32px;
+    font-size: 0.85em;
+  }
+  #campus .lineChoice {
+    padding: 5px 7px;
+    min-height: 39px;
+  }
+  .lineChoice canvas {
+    width: 31px;
+  }
+  .chatStory,
+  .talkGoal,
+  .repair {
+    padding: 4px 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #kept {
+    animation: pop 0.35s ease-out;
+  }
+}
+#campus #react {
+  display: inline-flex;
+  text-align: left;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #86502a;
+  min-height: 34px;
+  padding: 2px 0;
+  align-items: center;
+}
+#react svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}

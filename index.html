@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#87d9ee" />
+    <title>日语小镇 · A1 樱花节之约</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="town" aria-hidden="true"></canvas>
+    <section id="campus" aria-label="日语小镇"></section>
+    <main hidden>
+      <header>
+        <div class="logo">
+          <button id="route" aria-label="返回学习路线">小镇</button><canvas hidden id="logo"></canvas>
+          <h1>东京便利店</h1>
+        </div>
+        <div class="coins"><canvas id="coin"></canvas><span id="balance"></span></div>
+        <button id="book" aria-label="词汇手册" title="词汇手册"></button>
+        <button id="sound" title="声音"></button>
+      </header>
+      <div class="awning" aria-hidden="true"></div>
+      <section class="shop">
+        <section class="scene">
+          <canvas id="inside"></canvas>
+          <canvas id="cat" aria-label="猫咪顾客"></canvas>
+          <div class="bubble">
+            <div class="status">
+              <span id="number"></span>
+              <div id="dots"></div>
+              <small id="review"></small>
+            </div>
+            <div id="phrase" lang="ja" aria-live="polite"></div>
+            <div id="meaning" aria-live="polite"></div>
+            <div class="tools">
+              <button id="listen"></button><button id="slow">慢听</button><button id="hint"></button>
+            </div>
+          </div>
+        </section>
+        <div class="rail"></div>
+        <section id="shelf" aria-label="商品货架"></section>
+        <section class="counter">
+          <div id="feedback" role="status"></div>
+          <div class="checkout">
+            <div id="basket" aria-label="购物篮"></div>
+            <button id="submit"></button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog aria-labelledby="heading"><div id="panel"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>

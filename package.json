@@ -1,0 +1,31 @@
+{
+  "name": "nihongo-town",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "build": "npm run typecheck && vite build --base ./ && node scripts/offline.mjs && node scripts/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "check:ga": "node scripts/check-ga.mjs",
+    "format": "prettier --write src tests \"scripts/*.{js,mjs}\" index.html",
+    "check:voice": "python3 scripts/check-voice.py",
+    "build:wx": "npm run typecheck && node scripts/wechat.mjs",
+    "check:wx": "npm run build:wx && node scripts/check-wx.mjs",
+    "release": "npm test && npm run check:voice && npm run build && npm run check:wx && python3 scripts/release.py",
+    "build:pages": "npm run build && node scripts/offline.mjs --pages",
+    "deploy:pages": "sh scripts/publish-pages.sh"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "license": "AGPL-3.0-only"
+}

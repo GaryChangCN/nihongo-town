@@ -1,0 +1,621 @@
+#campus .playNote {
+  font-size: 0.82em;
+  margin: 0.4em 0 0.9em;
+}
+.playGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.playGrid button {
+  border-radius: 13px;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(#ffebbb 0 45%, #fffbef 45%);
+  border: 2px solid #996749;
+  box-shadow: 0 3px #dda070;
+  padding: 10px 6px;
+}
+.playGrid button:nth-child(4n + 2),
+.playGrid button:nth-child(4n + 3) {
+  background: linear-gradient(#bee8df 0 45%, #fffbef 45%);
+}
+.playGrid canvas {
+  width: clamp(42px, 16cqw, 78px);
+  filter: drop-shadow(0 3px #76544033);
+}
+.playGrid strong {
+  color: #0c7469;
+  font-size: 0.86em;
+}
+#campus .playGrid small {
+  font-size: 0.76em;
+}
+#campus .playGrid b {
+  margin-top: 0.2em;
+}
+.playTop,
+.playTools,
+.playFoot,
+.inventory,
+.tape,
+.orderTalk,
+.playLink {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.playTop {
+  justify-content: space-between;
+  font-size: 0.88em;
+  margin-bottom: 8px;
+}
+#playMode {
+  background: #ffedbf;
+  border: 1px solid #bc8759;
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+.playStars {
+  color: #bb5626;
+  white-space: nowrap;
+  font-size: 1.04em;
+}
+#campus .inGame {
+  padding: 3.4%;
+}
+.orderTalk {
+  background: #fffcf3;
+  border: 2px solid #91593e;
+  border-radius: 14px;
+  min-height: 5.8em;
+  padding: 7px 11px;
+  gap: 4%;
+}
+#speaker {
+  width: 21%;
+  max-width: 84px;
+  flex: none;
+}
+#campus .orderTalk small {
+  color: var(--teal);
+}
+#campus .orderTalk p {
+  font-size: 0.87em;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+#saying {
+  font-size: clamp(16px, 4.8cqw, 24px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.playTools {
+  margin: 9px 0;
+}
+.playTools button,
+.playFoot button,
+.gameKeys button {
+  border: 2px solid #74462c;
+  border-radius: 9px;
+  background: #ffebba;
+  padding: 7px 5px;
+  flex: 1;
+  min-height: 39px;
+  box-shadow:
+    0 2px #d59261,
+    inset 0 -3px #c059261a;
+  font-size: 0.94em;
+}
+#campus .playTools #normal {
+  background: #197e77;
+  color: white;
+  border-color: #1a5d53;
+}
+.playTools button:disabled {
+  opacity: 0.62;
+}
+#campus .stage {
+  border: 2px solid #4f3433;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px;
+  box-shadow: 0 3px #da9859;
+}
+#board {
+  display: block;
+  width: 100%;
+}
+.stage .hit,
+.tick,
+.lcd,
+.date,
+.bill,
+.cash {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+.stage .hit {
+  color: #3c2a39;
+  width: 18%;
+  height: 39%;
+  border-radius: 50%;
+  font-size: clamp(18px, 6cqw, 33px);
+}
+.s0 .hit {
+  font-weight: 900;
+}
+.s2 .hit {
+  width: 17%;
+  height: 28%;
+  font-size: clamp(11px, 3.35cqw, 17px);
+  border: 2px dashed #8d5527;
+  background: #fff8d8c7;
+}
+.s2 .hit.filled {
+  border-color: transparent;
+  background: none;
+}
+.s11 .hit {
+  width: 22%;
+  height: 50%;
+  color: white;
+  text-shadow:
+    1px 1px 0 #3d262a,
+    -1px 1px 0 #3d262a,
+    1px -1px 0 #3d262a,
+    -1px -1px 0 #3d262a;
+}
+.tick {
+  font: 900 3cqw monospace;
+  color: #654631;
+}
+.tick0 {
+  top: 26%;
+  left: 50%;
+}
+.tick1 {
+  top: 50%;
+  left: 64%;
+}
+.tick2 {
+  top: 74%;
+  left: 50%;
+}
+.tick3 {
+  top: 50%;
+  left: 36%;
+}
+.lcd {
+  left: 50%;
+  top: 30%;
+  color: #b3ffb9;
+  font: bold 9cqw monospace;
+  letter-spacing: 0.05em;
+}
+.bill {
+  left: 54%;
+  top: 19%;
+  color: white;
+  text-shadow: 0 2px #28594a;
+  font-size: 5cqw;
+}
+.cash {
+  font: 900 2.7cqw monospace;
+}
+.date {
+  left: 32%;
+  top: 38%;
+  font-size: 4.6cqw;
+  color: #b32f32;
+}
+.inventory {
+  justify-content: center;
+  min-height: 2.5em;
+  margin: 8px 0;
+  padding: 5px;
+  background: #ffeabd;
+  border-radius: 8px;
+  color: #69372b;
+  font-size: 0.93em;
+}
+.inventory canvas {
+  width: 26px;
+}
+.gameKeys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 6px;
+  margin: 10px 0;
+}
+.gameKeys button {
+  background: #fffef4;
+  min-height: 45px;
+}
+.gameKeys canvas {
+  width: clamp(24px, 8.7cqw, 44px);
+  flex: none;
+}
+.keys8,
+.keys1 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.keys8 button,
+.keys3 button,
+.keys9 button {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.86em;
+}
+.keys3,
+.keys9 {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.keys3 button,
+.keys9 button,
+.keys8 button {
+  padding: 5px 0;
+}
+.keys1 button {
+  font-size: 1.24em;
+}
+.keys4,
+.keys6 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.keys6 button {
+  background: #ffdb77;
+  border-radius: 25px;
+}
+.keys6 button:nth-child(-n + 2) {
+  background: #e3edee;
+}
+.keys10 {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px 3px;
+}
+.keys10 button {
+  font-size: 0.84em;
+  padding-inline: 1px;
+}
+.keys10 button:nth-child(n + 7) {
+  grid-column: span 2;
+}
+.keys10 button:nth-child(-n + 2) {
+  background: #ffebbd;
+}
+#campus .gameKeys .picked {
+  background: #c5f3d8;
+  color: #135d45;
+  border-color: #177556;
+}
+#campus .glow {
+  outline: 3px solid #ff6736;
+  outline-offset: 1px;
+  z-index: 1;
+  box-shadow: 0 0 0 5px #fff1a6;
+}
+.playHint {
+  margin: 9px 0 6px;
+  font-size: 0.88em;
+  color: #70422b;
+  line-height: 1.48;
+}
+.playHint.bad {
+  color: #b43620;
+}
+.playHint.nice {
+  color: #136a59;
+}
+.playFoot button {
+  min-height: 45px;
+}
+#campus .playFoot .go {
+  margin: 0;
+  flex: 2;
+  min-height: 45px;
+  background: #f96146;
+  box-shadow:
+    inset 0 -4px #c43c27,
+    0 2px #5f3b30;
+}
+.helpRule {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+}
+#prize {
+  width: 20%;
+}
+.tape {
+  width: 100%;
+  padding: 9px 0;
+  border-bottom: 1px dashed #d09d72;
+  text-align: left;
+}
+.tape span {
+  color: #c35924;
+}
+.tape svg {
+  margin-left: auto;
+  color: var(--teal);
+}
+.tape small {
+  display: block;
+  margin-top: 3px;
+}
+#campus .playLink {
+  width: 100%;
+  justify-content: flex-start;
+  background: #ffebbf;
+  border: 2px solid #a8643b;
+  border-radius: 12px;
+  box-shadow: 0 2px #dfad71;
+  gap: 10px;
+  padding: 7px 10px;
+  margin: 10px 0 14px;
+  text-align: left;
+}
+.playLink canvas {
+  width: 12%;
+  max-width: 50px;
+}
+.playLink small {
+  display: block;
+}
+.playLink span {
+  margin-left: auto;
+  color: #0c7668;
+  white-space: nowrap;
+  font-size: 0.9em;
+}
+#campus .gamesTab {
+  color: #ab4723;
+}
+.party {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.party i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  rotate: calc(var(--n) * 22.5deg);
+  color: #ffef78;
+  text-shadow: 1px 1px #b15b29;
+  opacity: 0;
+}
+.party i:nth-child(odd) {
+  color: #ff907a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shake {
+    animation: wiggle 0.28s linear;
+  }
+  .pop {
+    animation: pop 0.25s ease-out;
+  }
+  .party i {
+    animation: sparkle 0.9s ease-out;
+  }
+  .s11 .party i {
+    animation-iteration-count: 3;
+  }
+  .act #board {
+    animation: bounceScene 0.19s ease-out;
+  }
+  .glow {
+    animation: lead 0.85s infinite alternate;
+  }
+  @keyframes lead {
+    to {
+      outline-color: #ffba35;
+    }
+  }
+  @keyframes wiggle {
+    25%,
+    75% {
+      translate: -4px;
+    }
+    50% {
+      translate: 4px;
+    }
+  }
+  @keyframes pop {
+    40% {
+      scale: 1.13;
+    }
+  }
+  @keyframes bounceScene {
+    50% {
+      translate: 0 -2px;
+    }
+  }
+  @keyframes sparkle {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    65% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-27cqw);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 370px) {
+  .gameKeys button {
+    font-size: 0.82em;
+    gap: 1px;
+  }
+  .gameKeys canvas {
+    width: 24px;
+  }
+  .keys10 button {
+    font-size: 0.75em;
+  }
+  .playStars {
+    font-size: 0.9em;
+  }
+  .playLink small {
+    font-size: 0.72em;
+  }
+}
+@media (max-height: 740px) {
+  #campus .inGame {
+    padding: 2.5% 3%;
+  }
+  #campus .inGame .stage {
+    max-width: max(280px, 55svh);
+    margin: auto;
+    container-type: inline-size;
+  }
+  .orderTalk {
+    min-height: 4.7em;
+    padding: 4px 8px;
+  }
+  #speaker {
+    width: 16%;
+  }
+  .playTools button {
+    min-height: 34px;
+  }
+  .inventory {
+    min-height: 2em;
+    margin: 6px 0;
+  }
+  .playHint {
+    font-size: 0.82em;
+  }
+}
+.echo {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+.echo button {
+  border: 1.5px solid #c8894e;
+  background: #fffdf0;
+  border-radius: 9px;
+  padding: 6px;
+  color: #673b2e;
+  min-width: 21%;
+}
+.echo svg {
+  width: 1em;
+  color: var(--teal);
+}
+.echo small {
+  display: block;
+}
+.echo .current {
+  background: #d2f1dc;
+  border-color: var(--teal);
+}
+#campus .stage {
+  max-width: min(100%, 55svh);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+#campus .inGame {
+  max-width: min(100%, 72svh);
+  width: 100%;
+  margin-inline: auto;
+}
+@media (max-height: 760px) {
+  .playTools {
+    margin: 6px 0;
+  }
+  .playTools button {
+    padding: 4px 2px;
+    min-height: 34px;
+  }
+  .playTop {
+    margin-bottom: 4px;
+  }
+  .playFoot button,
+  #campus .playFoot .go {
+    min-height: 38px;
+    padding-block: 5px;
+  }
+  .gameKeys {
+    margin: 6px 0;
+    row-gap: 5px;
+  }
+  .gameKeys button {
+    min-height: 36px;
+    padding-block: 3px;
+  }
+  .playHint {
+    margin: 6px 0;
+  }
+  #campus .inGame {
+    padding: 2.4%;
+  }
+  #campus .stage {
+    max-width: min(100%, 48svh);
+  }
+}
+@media (max-height: 630px) {
+  #campus:has(.inGame) .bar {
+    padding-block: 5px;
+  }
+  #campus:has(.inGame) .bar button {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+  #campus .inGame {
+    padding: 5px 8px;
+  }
+  #campus .stage {
+    max-width: min(100%, 40svh);
+  }
+  #campus .orderTalk {
+    min-height: 54px;
+    padding-block: 3px;
+  }
+  #campus .orderTalk p {
+    margin-top: 0;
+    font-size: 0.79em;
+  }
+  #saying {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  #speaker {
+    width: 14%;
+  }
+  #playMode {
+    padding: 3px 5px;
+  }
+  .gameKeys canvas {
+    width: 21px;
+  }
+  .gameKeys button {
+    min-height: 33px;
+    padding: 1px;
+  }
+  #campus .playFoot {
+    position: sticky;
+    bottom: 0;
+    background: #fff8e5;
+    padding-block: 3px;
+    z-index: 5;
+  }
+  #campus .inGame:has(.s2) .stage,
+  #campus .inGame:has(.s0) .stage {
+    max-width: 100%;
+  }
+  .inventory {
+    font-size: 0.84em;
+  }
+}

@@ -1,0 +1,563 @@
+#route {
+  aspect-ratio: auto;
+  white-space: nowrap;
+  width: auto;
+  padding: 0 0.38em;
+  font-size: clamp(11px, 2.25cqw, 17px);
+}
+#toTown {
+  color: var(--teal);
+  margin: 7px auto;
+  text-decoration: underline;
+}
+#campus {
+  width: min(95vw, 640px);
+  height: min(94dvh, 910px);
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff8e5;
+  border: 3px solid var(--ink);
+  border-radius: 21px;
+  box-shadow:
+    0 5px #b26a42,
+    0 8px var(--ink),
+    0 14px 0 #50343833;
+  font-size: clamp(14px, 3.7vw, 17px);
+  line-height: 1.5;
+  container-type: inline-size;
+}
+#campus button {
+  line-height: 1.35;
+}
+#campus .bar,
+.brand,
+#campus nav,
+.lesson,
+.picker,
+.targets,
+.record,
+.aids,
+.question-head,
+.ask,
+.card,
+.totals,
+.built,
+.pieces,
+.kana {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  justify-content: space-between;
+  background: #19877d;
+  color: #fffbe8;
+  padding: 13px 4.5%;
+  box-shadow:
+    inset 0 4px #66c8a0,
+    inset 0 -5px #10685e;
+  border-bottom: 3px solid var(--ink);
+}
+.brand {
+  font-size: clamp(22px, 5.1cqw, 30px);
+  letter-spacing: 0.1em;
+  gap: 0.45em;
+  text-shadow: 0 2px #77423b;
+  -webkit-text-stroke: 0.45px;
+}
+#face {
+  width: 1.85em;
+}
+.bar button,
+#campus .go {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #ffedbe;
+  color: var(--ink);
+  box-shadow:
+    inset 0 -3px #eab671,
+    0 2px #164d48;
+  font-size: 0.9em;
+  padding: 0.5em 0.84em;
+  min-height: 39px;
+}
+.bar svg,
+.lesson svg,
+.level svg {
+  width: 1em;
+}
+#campus nav {
+  border-bottom: 2px solid #d49b69;
+  background: #ffebbd;
+  justify-content: space-evenly;
+}
+#campus nav button {
+  flex: 1;
+  padding: 13px 0;
+  color: #88593e;
+  position: relative;
+}
+#campus nav .active {
+  color: var(--teal);
+  background: #fff7dd;
+  box-shadow: inset 0 -4px var(--teal);
+}
+#campus nav i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f16038;
+  margin-top: -10px;
+}
+#paper {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4.5%;
+  scrollbar-width: thin;
+  scrollbar-color: #dcac78 transparent;
+  flex: 1;
+}
+#campus h2 {
+  font-size: 1.4em;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+#campus h3 {
+  margin: 1em 0 0.5em;
+  font-size: 1.07em;
+}
+#campus p,
+#campus small {
+  font-weight: 600;
+  color: #7a5441;
+}
+#campus p {
+  font-size: 0.92em;
+  line-height: 1.65;
+}
+#campus small {
+  font-size: 0.81em;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  background: linear-gradient(180deg, #b8e8ec 0 66%, #a5d69b 66% 72%, #79bf88 72% 100%);
+  padding: 4% 5%;
+  border: 2px solid #553638;
+  border-radius: 14px;
+  box-shadow: 0 3px #d79b6f;
+}
+.hero:before,
+.hero:after {
+  content: '';
+  position: absolute;
+  background: #fff8e4;
+  z-index: -2;
+  width: 25%;
+  height: 6%;
+  top: 24%;
+  right: 5%;
+  box-shadow:
+    -14px 7px #fff8e4,
+    9px 7px #fff8e4,
+    0 -7px #fff8e4;
+}
+.hero:after {
+  right: 36%;
+  width: 11%;
+  top: 49%;
+  opacity: 0.64;
+}
+.hero > div {
+  z-index: 2;
+  max-width: 73%;
+}
+#campus .hero h2 {
+  font-size: clamp(18px, 4.6cqw, 28px);
+  text-shadow: 0 1px white;
+}
+#campus .hero p {
+  margin: 1px 0 9px;
+}
+#campus .hero small,
+#campus .hero p {
+  color: #225957;
+}
+#mascot {
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 34%;
+  max-height: 90%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.spark {
+  position: absolute;
+  right: 29%;
+  bottom: 53%;
+  color: #fff5a5;
+  -webkit-text-stroke: 1px #7e4628;
+  font-size: 5cqw;
+}
+#campus .go {
+  font-size: 1em;
+  width: 100%;
+  background: #19877d;
+  color: white;
+  box-shadow:
+    inset 0 -4px #116b5b,
+    0 2px #513b32;
+  text-shadow: 0 1px #1c665c;
+  min-height: 46px;
+  margin: 14px 0 5px;
+}
+#campus .hero .go {
+  width: fit-content;
+  background: #f96645;
+  box-shadow:
+    inset 0 -4px #c03d2e,
+    0 2px #633d31;
+  text-shadow: 0 1px #a02b22;
+  margin: 0;
+  padding-inline: 1.4em;
+}
+#campus .go:disabled {
+  opacity: 0.48;
+}
+#campus button:hover:not(:disabled) {
+  filter: brightness(0.965);
+}
+.picker,
+.targets {
+  gap: 5px;
+  margin-top: 19px;
+  justify-content: space-between;
+}
+.picker button,
+.targets button,
+.aids button,
+.pieces button,
+.built button,
+.answers button,
+.kana button {
+  background: #ffedbf;
+  border: 1.5px solid #c68d58;
+  border-radius: 9px;
+  padding: 9px 5px;
+  font-size: 0.9em;
+}
+.picker button,
+.targets button {
+  flex: auto;
+  font-size: clamp(11px, 3.25cqw, 16px);
+}
+#campus .chosen {
+  background: #19877d;
+  border-color: #155750;
+  color: white;
+}
+#campus .intro {
+  font-size: 0.8em;
+  margin-bottom: 12px;
+}
+.road {
+  position: relative;
+}
+.road:before {
+  content: '';
+  position: absolute;
+  left: 2.26em;
+  inset-block: 7px;
+  border-left: 4px dotted #bc8053;
+}
+.lesson {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  background: #fffdf3;
+  border: 2px solid #cc9f74;
+  border-radius: 12px;
+  box-shadow: 0 2px #eac097;
+  margin-bottom: 12px;
+  gap: 0.8em;
+  padding: 0.68em 0.88em;
+}
+.lesson.current,
+.lesson:hover {
+  border-color: #238576;
+  background: #edfff1;
+  box-shadow: 0 2px #74b79e;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.45em;
+  width: 1.95em;
+  height: 1.95em;
+  border-radius: 50%;
+  background: #ccefe1;
+  color: #155b51;
+  border: 2px solid #237d71;
+  box-shadow: inset 0 -3px #87c5b0;
+}
+.orange {
+  background: #ffe0a2;
+  color: #994922;
+  border-color: #b6683d;
+  box-shadow: inset 0 -3px #efb663;
+}
+.lesson b,
+.lesson small,
+.card small {
+  display: block;
+}
+.lesson em {
+  margin-left: auto;
+  font-size: 0.8em;
+  color: #ac4b2a;
+  white-space: nowrap;
+}
+.block,
+.level,
+#campus details {
+  border: 2px solid #e3bc8a;
+  background: #fffdf3;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.track {
+  margin: 0.6em 0;
+  height: 10px;
+  background: #f6dbad;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.track i {
+  background: #23a285;
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+}
+#campus summary {
+  cursor: pointer;
+}
+#campus summary span {
+  float: right;
+  color: var(--teal);
+  font-size: 0.86em;
+}
+.targets {
+  margin-top: 0.8em;
+  flex-wrap: wrap;
+}
+.totals {
+  gap: 7px;
+  margin-top: 12px;
+  text-align: center;
+}
+.totals span {
+  flex: 1;
+  background: #ffebbb;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-size: 0.8em;
+}
+.totals b {
+  display: block;
+  font-size: 2em;
+  color: var(--teal);
+}
+.record {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-top: 1px dashed #d6b581;
+  padding: 10px 0;
+}
+#campus .level h3,
+#campus .block h3 {
+  margin-top: 0;
+}
+.level button {
+  margin-top: 10px;
+  color: var(--teal);
+}
+#campus .card {
+  justify-content: space-between;
+  gap: 0.6em;
+  width: 100%;
+  text-align: left;
+  background: #fffef6;
+  border: 2px solid #d7b587;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 9px 0;
+}
+#campus .card.focus {
+  background: #e2f7ea;
+  border-color: #168e7e;
+}
+.card canvas {
+  width: 11%;
+}
+.card strong {
+  margin-left: auto;
+  font-size: 0.9em;
+  max-width: 42%;
+  flex-shrink: 0;
+}
+.card svg {
+  color: var(--teal);
+}
+#campus .card small {
+  margin-top: 3px;
+  color: #82665a;
+}
+.question-head,
+.ask {
+  justify-content: space-between;
+}
+.ask {
+  gap: 1em;
+  justify-content: flex-start;
+  background: #daf4e7;
+  border: 2px solid #168576;
+  border-radius: 12px;
+  padding: 5% 4%;
+  margin: 1em 0;
+}
+#teacher {
+  width: 23%;
+}
+#campus #prompt {
+  font-size: 1.45em;
+  overflow-wrap: anywhere;
+}
+.aids,
+.pieces,
+.built,
+.kana {
+  gap: 8px;
+  margin: 1em 0;
+  justify-content: center;
+}
+.aids button {
+  padding: 0.75em 1em;
+  flex: 1;
+}
+#campus #soundJP {
+  background: #19877d;
+  color: white;
+  border-color: #136960;
+}
+.built,
+.pieces {
+  flex-wrap: wrap;
+}
+.built {
+  min-height: 5em;
+  border: 2px dashed #bd875f;
+  border-radius: 12px;
+  padding: 12px;
+}
+.pieces button,
+.built button,
+.answers button,
+.kana button {
+  font-size: 1.1em;
+  background: #fffef5;
+  border: 2px solid #744432;
+  box-shadow: 0 3px #d59261;
+  padding: 0.65em 0.8em;
+}
+.pieces button:disabled {
+  opacity: 0.35;
+}
+.answers button {
+  margin: 11px 0;
+  width: 100%;
+  min-height: 56px;
+}
+.kana button {
+  flex: 1;
+  font-size: 2em;
+  min-height: 3em;
+}
+#campus .explanation b {
+  color: var(--teal);
+}
+#campus textarea {
+  font: inherit;
+  width: 100%;
+  padding: 10px;
+  min-height: 95px;
+  border: 1px solid #b08050;
+  border-radius: 7px;
+  resize: vertical;
+}
+#graduate {
+  width: 23%;
+}
+@media (max-width: 430px) {
+  #campus {
+    width: 96vw;
+    height: 96svh;
+    border-radius: 14px;
+  }
+  .picker {
+    gap: 3px;
+  }
+  .picker button {
+    padding: 8px 4px;
+  }
+  .lesson {
+    gap: 0.57em;
+  }
+  .hero > div {
+    max-width: 78%;
+  }
+  #campus .hero small {
+    font-size: 0.76em;
+  }
+  #campus .hero .go {
+    min-height: 38px;
+  }
+  #campus .bar {
+    padding: 10px 3.8%;
+  }
+  .targets {
+    font-size: 0.92em;
+  }
+}
+#campus .mission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #ffebbb;
+  color: #814628;
+  border: 2px dashed #d69346;
+  border-radius: 12px;
+  padding: 12px 10px;
+  margin: 10px 0;
+  font-size: 0.95em;
+}
+#campus .example {
+  color: var(--teal);
+  display: flex;
+  text-align: left;
+  gap: 0.35em;
+  align-items: center;
+  margin: 0.6em 0;
+}
+.example svg {
+  width: 1.2em;
+  flex: none;
+}

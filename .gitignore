@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.local/
+.env*
+*.log
+.DS_Store
+coverage/
+*.pem
+*.key
+project.private.config.json
+
+双击试玩日语小镇.html*
+dist-wx/
+release/
+# 本地进度导出与调试资料
+日语小镇-*.json
+*.p12
+*.pfx
+*.mobileprovision

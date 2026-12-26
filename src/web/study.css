@@ -1,0 +1,353 @@
+.bubble {
+  height: 93%;
+  padding: 1.15cqw 2.6cqw 1.4cqw;
+  gap: 0.4cqw;
+}
+.status {
+  font-size: 2.15cqw;
+}
+#review {
+  margin-left: auto;
+  color: #b2531e;
+  font-size: 1em;
+}
+#phrase {
+  display: flex;
+  align-items: center;
+  font-size: 3.55cqw;
+  line-height: 1.2;
+  gap: 0.22em;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0.16em;
+}
+#phrase button,
+#phrase span {
+  gap: 0;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  line-height: 1.23;
+  border-bottom: 0.09em dotted transparent;
+}
+#phrase small {
+  font: 700 0.56em/1.15 system-ui;
+  letter-spacing: 0.02em;
+}
+#phrase .word {
+  color: #cc412d;
+  border-color: currentColor;
+}
+#phrase .quantity {
+  color: #027a74;
+  border-color: currentColor;
+}
+#phrase button.focus,
+#phrase button:hover {
+  background: #ffebae;
+  border-radius: 0.2em;
+}
+#meaning {
+  font-size: 2.1cqw;
+  color: #7d5a48;
+  line-height: 1.5;
+}
+.tools {
+  height: 24%;
+  font-size: 2.1cqw;
+}
+.tools button {
+  min-height: 0;
+}
+#slow {
+  background: #f5fffb;
+}
+.row button.guide:after {
+  position: absolute;
+  content: '▼';
+  color: #ff542c;
+  -webkit-text-stroke: 1px #9c3020;
+  top: 2%;
+  left: 14%;
+  font-size: 4.5cqw;
+  animation: nudge 1s infinite;
+}
+.row button.guide canvas {
+  filter: drop-shadow(0 0 5px #fffce3) drop-shadow(0 0 5px #fffce3);
+}
+.row button.guide span {
+  background: #fff278;
+}
+#submit.guide {
+  outline: 3px solid #fffbd3;
+  outline-offset: 1px;
+}
+.heart {
+  position: absolute;
+  left: 9%;
+  bottom: 47%;
+  color: #ff423c;
+  text-shadow: 0 2px #803238;
+  font-size: 5cqw;
+  -webkit-text-stroke: 1px white;
+  animation: cheer 0.95s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(0.35em);
+  }
+}
+@keyframes cheer {
+  from {
+    transform: scale(0.75);
+  }
+  60% {
+    transform: translateY(-1.4em) scale(1.2);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-2em);
+  }
+}
+@media (max-aspect-ratio: 7/10) {
+  .scene {
+    height: 29%;
+  }
+  #shelf {
+    height: 48%;
+  }
+  .bubble {
+    height: 92%;
+    padding: 1.7cqw 2cqw 1.7cqw 2.4cqw;
+  }
+  #phrase {
+    font-size: 4.18cqw;
+    gap: 0.13em;
+    white-space: nowrap;
+  }
+  #phrase small {
+    font-size: 0.66em;
+  }
+  #meaning,
+  .tools,
+  .status {
+    font-size: 3.28cqw;
+  }
+  .tools {
+    gap: 1.4cqw;
+  }
+  .tools button {
+    padding: 0 2.25cqw;
+  }
+  .row button.guide:after {
+    font-size: 5.6cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row button.guide:after {
+    animation: none;
+  }
+}
+dialog {
+  padding: clamp(12px, 4.5vw, 22px);
+}
+#entries > button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 14% 40% 17% 21% 8%;
+  gap: 0;
+  font-size: clamp(12px, 3.5vw, 16px);
+  border-top: 1px dashed #dfc69b;
+  padding: 5px 0;
+}
+#entries > button:hover {
+  background: #ffedb9;
+}
+#entries > button span[lang] {
+  text-align: left;
+  padding-left: 6px;
+}
+#entries > button small {
+  font-size: clamp(9px, 2.55vw, 12px);
+}
+#entries svg {
+  color: var(--teal);
+}
+#counters,
+#choices,
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#counters button {
+  background: #fce9b8;
+  border-radius: 6px;
+  padding: 4px;
+  flex-direction: column;
+  gap: 1px;
+}
+#counters button:active {
+  background: #ffc871;
+}
+#happy {
+  width: 25%;
+  margin: 0;
+}
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.ticket h2 {
+  font-size: clamp(20px, 5.7vw, 27px);
+}
+.ticket strong {
+  font: 800 20px/1.7 system-ui;
+}
+.scores {
+  border-block: 2px dashed #d7ae7e;
+  margin: 14px auto;
+  padding: 12px 0;
+  font-size: clamp(12px, 3.5vw, 16px);
+}
+.scores b {
+  color: var(--teal);
+}
+#bonus:not(:empty) {
+  background: #fff0c5;
+  border-radius: 14px;
+  padding: 12px;
+  border: 2px solid #e5b466;
+}
+.bonus-title,
+.quiz-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bonus-title {
+  font-size: 18px;
+}
+.bonus-title span {
+  color: #88511e;
+  font-size: 13px;
+}
+.quiz-tools {
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.quiz-tools button {
+  min-height: 42px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: white;
+  padding: 0 10px;
+}
+#textMode {
+  background: none;
+  color: #8a5032;
+  text-decoration: underline;
+}
+#choices button {
+  flex-direction: column;
+  font-size: 14px;
+  background: #fffaf0;
+  border: 2px solid #91552f;
+  border-radius: 10px;
+  padding: 7px 0;
+  gap: 2px;
+  box-shadow: 0 2px #a86c40;
+}
+#choices .won {
+  background: #d3f5d5;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+#choices .lost {
+  border-color: #ba3623;
+  color: #ac321f;
+  background: #ffded7;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 68px;
+}
+.stamp canvas {
+  width: 86%;
+}
+.owned {
+  background: #fff1a3;
+  border: 3px double #c26f21;
+  border-radius: 50%;
+  position: relative;
+  transform: rotate(-9deg);
+}
+.owned:after {
+  content: '★';
+  position: absolute;
+  bottom: -9%;
+  right: -7%;
+  font-size: 1.3em;
+  color: #ffb700;
+  -webkit-text-stroke: 1px #9c5119;
+}
+#entries .owned canvas,
+.owned canvas {
+  width: 78%;
+}
+.due {
+  color: #795035;
+  line-height: 1.6;
+}
+#again {
+  margin-top: 10px;
+  min-height: 50px;
+}
+
+#choices .won .owned {
+  animation: stampIn 0.32s ease-out;
+}
+@keyframes stampIn {
+  0% {
+    opacity: 0.5;
+    transform: scale(1.45) rotate(15deg);
+  }
+  70% {
+    transform: scale(0.86) rotate(-9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #choices .won .owned {
+    animation: none;
+  }
+}
+@media (max-height: 650px) {
+  .ticket #happy {
+    max-width: 60px;
+  }
+  .scores {
+    margin: 8px 0;
+    padding: 7px 0;
+  }
+  .quiz-tools {
+    margin: 6px 0;
+  }
+  #bonus:not(:empty) {
+    padding: 9px;
+  }
+  .due {
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  #again {
+    margin: 6px auto 0;
+    height: 48px;
+  }
+}
