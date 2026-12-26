@@ -4,25 +4,45 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(cacheName)
       try {
         await cache.addAll(files)
-        for (const { file, entries } of packs) {
-          const res = await fetch(file)
-          if (!res.ok) throw Error(file)
-          const bytes = await res.arrayBuffer()
-          if (bytes.byteLength !== entries.reduce((sum, [, size]) => sum + size, 0)) throw Error(file)
-          let offset = 0
-          await Promise.all(
-            entries.map(([url, size]) => {
-              const audio = bytes.slice(offset, offset + size)
-              offset += size
-              return cache.put(
-                url,
-                new Response(audio, {
-                  headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(size) },
-                }),
-              )
-            }),
-          )
+        const pending = packs.slice()
+        async function getPack(file, size) {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              const res = await fetch(file, { priority: 'low', cache: attempt ? 'reload' : 'default' })
+              if (!res.ok) throw Error(file)
+              const bytes = await res.arrayBuffer()
+              if (bytes.byteLength === size) return bytes
+            } catch (e) {
+              if (attempt === 2) throw e
+            }
+          }
+          throw Error(file)
         }
+        async function load() {
+          while (pending.length) {
+            const { file, entries } = pending.shift()
+            const bytes = await getPack(
+              file,
+              entries.reduce((sum, [, size]) => sum + size, 0),
+            )
+            let offset = 0
+            await Promise.all(
+              entries.map(([url, size]) => {
+                const audio = bytes.slice(offset, offset + size)
+                offset += size
+                return cache.put(
+                  url,
+                  new Response(audio, {
+                    headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(size) },
+                  }),
+                )
+              }),
+            )
+          }
+        }
+        const results = await Promise.allSettled(Array.from({ length: 4 }, load))
+        const failed = results.find((r) => r.status === 'rejected')
+        if (failed) throw failed.reason
       } catch (error) {
         await caches.delete(cacheName)
         throw error

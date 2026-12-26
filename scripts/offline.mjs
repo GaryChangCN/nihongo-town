@@ -11,6 +11,33 @@ writeFileSync(
 )
 const pages = process.argv.includes('--pages')
 if (pages) {
+  // 开场与あ行不等待独立的语音请求。保留原文件供全库缓存与校验。
+  const first = [
+    'talk-ask0',
+    'row-0',
+    'play-0-0',
+    'talk-tea',
+    'talk-water',
+    'talk-tea0',
+    'talk-water0',
+    'talk-thanks',
+    'talk-end0',
+  ]
+  const starter = Object.fromEntries(
+    first.map((key) => {
+      const name = key + '.mp3'
+      return [name, 'data:audio/mpeg;base64,' + readFileSync('dist/voice/' + name).toString('base64')]
+    }),
+  )
+  const html = readFileSync('dist/index.html', 'utf8')
+  writeFileSync(
+    'dist/index.html',
+    html.replace(
+      '</body>',
+      () =>
+        '<script type="application/json" id="voicePack">' + JSON.stringify(starter) + '</script></body>',
+    ),
+  )
   writeFileSync('dist/.nojekyll', '')
   writeFileSync('dist/LICENSE.txt', readFileSync('LICENSE'))
 }
@@ -23,8 +50,8 @@ for (const f of files) hash.update(f).update(readFileSync('dist/' + f))
 // Pages 单独提供顺序语音包，安装前的即时听读仍可访问原 MP3。
 const packs = []
 if (pages) {
-  for (let pos = 0; pos < voices.length; pos += 100) {
-    const clips = voices.slice(pos, pos + 100)
+  for (let pos = 0; pos < voices.length; pos += 25) {
+    const clips = voices.slice(pos, pos + 25)
     const buffers = clips.map((f) => readFileSync('dist/voice/' + f))
     const bytes = Buffer.concat(buffers)
     const file = 'voice-' + createHash('sha256').update(bytes).digest('hex').slice(0, 16) + '.bin'
