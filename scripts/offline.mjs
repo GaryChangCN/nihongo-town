@@ -12,9 +12,8 @@ writeFileSync(
 const pages = process.argv.includes('--pages')
 if (pages) {
   // 开场与あ行不等待独立的语音请求。保留原文件供全库缓存与校验。
-  const first = [
-    'talk-ask0',
-    'row-0',
+  const first = ['talk-ask0', 'row-0']
+  const upcoming = [
     'play-0-0',
     'talk-tea',
     'talk-water',
@@ -29,7 +28,10 @@ if (pages) {
       return [name, 'data:audio/mpeg;base64,' + readFileSync('dist/voice/' + name).toString('base64')]
     }),
   )
-  const html = readFileSync('dist/index.html', 'utf8')
+  const html = readFileSync('dist/index.html', 'utf8').replace(
+    '</head>',
+    () => upcoming.map((key) => `<link rel="prefetch" href="./voice/${key}.mp3">`).join('') + '</head>',
+  )
   writeFileSync(
     'dist/index.html',
     html.replace(

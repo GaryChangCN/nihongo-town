@@ -9,7 +9,26 @@
   </head>
   <body>
     <canvas id="town" aria-hidden="true"></canvas>
-    <section id="campus" aria-label="日语小镇"></section>
+    <section id="campus" aria-label="日语小镇">
+      <div
+        role="status"
+        style="
+          position: fixed;
+          inset: 0;
+          z-index: 10;
+          display: grid;
+          place-content: center;
+          text-align: center;
+          background: #fff8e5;
+          color: #177e75;
+          font: 600 18px/2 sans-serif;
+        "
+      >
+        <strong style="font-size: 28px">日语小镇</strong>
+        <span>正在准备樱花节之旅…</span>
+        <small style="color: #704538">首次打开请保持联网</small>
+      </div>
+    </section>
     <main hidden>
       <header>
         <div class="logo">
