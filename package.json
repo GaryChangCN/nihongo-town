@@ -19,7 +19,7 @@
     "check:wx": "npm run build:wx && node scripts/check-wx.mjs",
     "release": "npm test && npm run check:voice && npm run build && npm run check:wx && python3 scripts/release.py",
     "build:pages": "npm run build && node scripts/offline.mjs --pages",
-    "deploy:pages": "sh scripts/publish-pages.sh"
+    "deploy:pages": "gh workflow run pages.yml --ref main"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

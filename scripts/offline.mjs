@@ -28,7 +28,13 @@ if (pages) {
       return [name, 'data:audio/mpeg;base64,' + readFileSync('dist/voice/' + name).toString('base64')]
     }),
   )
-  const html = readFileSync('dist/index.html', 'utf8').replace(
+  const revision = process.env.GITHUB_SHA
+  const source = readFileSync('dist/index.html', 'utf8')
+  const shell =
+    revision && /^[0-9a-f]{40}$/.test(revision)
+      ? source.replace('</head>', '<meta name="build-revision" content="' + revision + '"></head>')
+      : source
+  const html = shell.replace(
     '</head>',
     () => upcoming.map((key) => `<link rel="prefetch" href="./voice/${key}.mp3">`).join('') + '</head>',
   )

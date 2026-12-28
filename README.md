@@ -8,6 +8,8 @@
 
 ## 在线试玩
 
+推送到 `main` 后，[GitHub Actions](https://github.com/GaryChangCN/nihongo-town/actions/workflows/pages.yml) 自动测试、构建并发布。部署成功后联网刷新即可。
+
 点「跟小麦出发」。首次请联网，游戏会在后台缓存约 15 MB 资源。站点不要求登录，学习进度保存在当前浏览器。旧文件版和网址版之间可以用「进度 → 存档与备份」手动转移。
 
 ## 本机试玩
@@ -85,7 +87,7 @@ npm run preview
 | `npm run check:wx` | 构建后对 game.js 进行模拟触摸回放 |
 | `npm run release` | 测试、检查语音、构建并生成三种候选包，需要 Python 3 与 FFmpeg |
 | `npm run build:pages` | 生成支持子目录访问和批量语音缓存的 Pages 站点 |
-| `npm run deploy:pages` | 维护者发布已推送的 main 到同仓库 gh-pages 分支，需要写权限 |
+| `npm run deploy:pages` | 手动重新运行 main 的自动发布流程，正常推送无需执行 |
 | `npm run format` | 格式化源码、测试和网页 |
 
 - `src/core` 存放共用词汇、熟练度与本地复习排序。课程在 `course.ts` 和 `a1.ts`，剧情与任务顺序在 `story.ts`，课程编排与复测在 `journey.ts`、`passport.ts`，学习记录在 `study.ts`，顾客对话在 `trip.ts`。便利店状态机在 `shift.ts`，接收动作并返回新状态，可以注入随机数。
